@@ -1,0 +1,314 @@
+:root{color-scheme:light dark;
+--navy:#06123A;--red:#E3141B;
+--bg:light-dark(#EEF1F7,#040A22);--card:light-dark(#fff,#0C1640);--ink:light-dark(#0B1433,#E9EDF8);
+--mut:light-dark(#5A6585,#97A2C4);--line:light-dark(#D9DEEB,#1D2A5E);--field:light-dark(#F6F8FC,#081133);
+--saison:#2B44B8;--sommer:#8EA2DC;--urlaub:#BFE4F2;--camp:#E3141B;--trans:#C4CAD8}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Saira Semi Condensed",Figtree,sans-serif;line-height:1.05;margin:0}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1400px;margin:0 auto}
+.small{margin:0 0 12px;font-size:14px;color:var(--mut)}
+code{font-size:14px}
+.mast{background:var(--navy);color:#fff;position:relative;overflow:hidden;padding-bottom:28px}
+.mast::before{content:"";position:absolute;inset:0;background:
+ linear-gradient(115deg,transparent 0 62%,rgba(255,255,255,.035) 62% 74%,transparent 74%),
+ linear-gradient(115deg,transparent 0 8%,rgba(255,255,255,.03) 8% 16%,transparent 16%);pointer-events:none}
+.mast::after{content:"";position:absolute;right:6vw;bottom:-24px;width:6px;height:96px;background:var(--red);transform:skewX(-28deg);opacity:.9}
+.top{display:flex;gap:clamp(16px,3vw,40px);align-items:center;flex-wrap:wrap;position:relative}
+.logo{width:clamp(110px,14vw,170px);height:auto;display:block}
+.who h1{font-size:clamp(34px,5vw,52px);font-weight:800;letter-spacing:.01em}
+.who p{margin:6px 0 0;color:#C9D2F0}
+.who .num{color:var(--red)}
+.who .club{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.who .club img{width:24px;height:24px;object-fit:contain;background:#fff;border-radius:50%;padding:2px}
+.tag{margin-left:auto;text-align:right;font-family:"Saira Semi Condensed",sans-serif;font-size:15px;color:#C9D2F0}
+.tag b{display:block;color:#fff;font-size:20px}
+.tag i{font-style:normal;color:var(--red);font-weight:700}
+.rib{position:relative;margin-top:28px}
+.segs{display:flex;gap:3px;height:64px;align-items:stretch}
+.seg{flex:1;border:0;padding:0;border-radius:4px;cursor:pointer;position:relative;background:var(--c);opacity:.92;transition:transform .15s}
+.seg:hover{opacity:1;transform:translateY(-3px)}
+.seg.on{outline:3px solid #fff;outline-offset:2px;opacity:1}
+.seg:focus-visible{outline:3px solid #FFD0D2;outline-offset:2px}
+.seg .dots{position:absolute;left:0;right:0;bottom:6px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.seg .dots i{width:6px;height:6px;border-radius:50%;background:#fff}
+.seg .dots i.h{background:var(--red);box-shadow:0 0 0 1.5px #fff}
+.mons{display:flex;gap:3px;margin-top:8px;font-size:13px;color:#AEB9DE}
+.mons span{flex:1;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:14px;color:#D5DCF3}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:14px;height:14px;border-radius:3px;background:var(--c)}
+.legend .g{width:8px;height:8px;border-radius:50%;background:#fff}
+.legend .gh{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 1.5px #fff}
+.auth{background:var(--card);border-bottom:1px solid var(--line);padding-block:14px}
+.auth form,.auth .row2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;max-width:1400px;margin:0 auto}
+.auth .in{max-width:320px}
+.wk{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between}
+.wk h2{font-size:clamp(28px,3.4vw,40px);font-weight:700}
+.wk .kw{display:block;font-size:15px;color:var(--mut);margin-bottom:4px;font-weight:600}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:600 15px Figtree,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center}
+.btn:hover{border-color:var(--saison)}
+.btn:focus-visible,.in:focus-visible,textarea:focus-visible,select:focus-visible,.file:focus-within{outline:3px solid var(--saison);outline-offset:1px}
+.btn.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media(prefers-color-scheme:dark){.btn.pri{background:var(--red);border-color:var(--red)}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:20px}
+.stat{background:var(--card);padding:12px 16px}
+.stat b{display:block;font:700 26px "Saira Semi Condensed",sans-serif;white-space:nowrap}
+.stat span{font-size:13px;color:var(--mut)}
+.hint{margin:14px 0 0;padding:10px 14px;border-left:4px solid var(--red);background:var(--card);border-radius:4px;font-size:15px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:20px}
+@media(max-width:1180px){.days{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:820px){.days{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.days{grid-template-columns:minmax(0,1fr)}}
+.day{background:var(--card);border-radius:10px;border:1px solid var(--line);border-top:6px solid var(--c);padding:12px;display:flex;flex-direction:column;gap:10px}
+.day.out{opacity:.45}
+.day.today{box-shadow:0 0 0 2px var(--red)}
+.dh{display:flex;align-items:baseline;gap:4px 8px;flex-wrap:wrap}
+.dh .dd{font:800 30px "Saira Semi Condensed",sans-serif}
+.dh .dn{font-weight:600}.dh .dm{color:var(--mut);font-size:14px}
+.ph{margin-left:auto;font-size:13px;font-weight:600;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--c) 22%,transparent);white-space:nowrap}
+.game{border-radius:8px;padding:9px;display:grid;grid-template-columns:38px minmax(0,1fr);gap:4px 8px;align-items:center;background:var(--navy);color:#fff}
+.game.a{background:transparent;color:var(--ink);border:2px dashed var(--saison)}
+.badge{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fff;overflow:hidden;grid-row:span 2;border:2px solid var(--red);position:relative}
+.badge img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:4px;background:#fff}
+.mono{font:800 13px "Saira Semi Condensed",sans-serif;color:var(--navy)}
+.ha{font:800 13px "Saira Semi Condensed",sans-serif;letter-spacing:0;justify-self:start;padding:1px 5px;max-width:100%;border-radius:4px;background:var(--red);color:#fff}
+.game.a .ha{background:transparent;color:var(--saison);border:1.5px solid var(--saison)}
+.opp{font-weight:600;font-size:15px;line-height:1.2}
+.gm{grid-column:1/-1;font-size:13px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lab{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--mut)}
+.in,textarea,select{font:16px Figtree,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:6px;padding:8px 10px;width:100%}
+textarea{resize:vertical;min-height:96px;line-height:1.4}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:end}
+.ft{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
+.ft .ld{font-weight:600;color:var(--ink);white-space:nowrap}
+.chk{display:inline-flex;align-items:center;gap:6px;min-height:44px;cursor:pointer;font-weight:600;color:var(--ink)}
+.chk input{width:20px;height:20px;accent-color:var(--red)}
+.pv{display:none}
+body.ro .day input,body.ro .day textarea,body.ro .day select,body.ro .day .row,body.ro .day .ft,body.ro .day .lab,body.ro #wnote,body.ro .edit-only{display:none!important}
+body.ro .pv{display:block;font-size:15px;white-space:pre-wrap;line-height:1.45}
+.pv b{display:block;font-size:12px;color:var(--mut);margin-top:6px}.pv b:first-child{margin-top:0}
+.pv .none{color:var(--mut);font-size:14px}
+body.ro .notes-print{display:block;white-space:pre-wrap;font-size:16px}
+.priv{font-size:13px;color:var(--mut);margin:6px 0 0}
+.clw:empty{display:none}
+.clh{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.clp{font-weight:700;color:var(--ink);white-space:nowrap}.clp.all{color:#fff;background:var(--saison);padding:0 6px;border-radius:4px}
+.cl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.cl li label{display:flex;gap:8px;align-items:flex-start;padding:6px 4px;border-radius:6px;cursor:pointer;font-size:15px;line-height:1.3;min-height:36px}
+.cl li label:hover{background:var(--field)}
+.cl input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--red)}
+.cl li.ok span{text-decoration:line-through;color:var(--mut)}
+.cl li.h{font:700 13px "Saira Semi Condensed",sans-serif;color:var(--mut);padding:6px 4px 0;text-transform:none}
+body.ro .cl li label::before{content:'○';flex:none;width:20px;text-align:center;color:var(--mut)}
+body.ro .cl li.ok label::before{content:'✓';color:var(--saison);font-weight:800}
+.fbl textarea{min-height:60px}
+.lockn{font-weight:500;font-size:12px;color:var(--mut);margin-left:4px}
+.gstat{grid-column:1/-1;font:700 14px "Saira Semi Condensed",sans-serif;padding-top:4px;border-top:1px solid rgba(255,255,255,.25)}
+.game.a .gstat{border-top-color:var(--line)}
+.gsf{border:1px solid var(--line);border-radius:8px;padding:6px 8px 8px;margin:0;display:flex;flex-direction:column;gap:6px}
+.gsf legend{font-size:13px;font-weight:600;color:var(--mut);padding:0 4px}
+.gsg{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}
+.gsg .lab{white-space:nowrap}
+.gsg .in{padding:6px 2px;text-align:center;font-size:15px}
+body.ro .gsf{display:none}
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.sgrid div{background:var(--card);padding:8px 10px}
+.sgrid b{display:block;font:700 24px "Saira Semi Condensed",sans-serif;white-space:nowrap}
+.sgrid span{font-size:13px;color:var(--mut)}
+.glog{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+.glog th,.glog td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.glog th{font-size:13px;color:var(--mut);font-weight:600}
+.glog th:nth-child(-n+2),.glog td:nth-child(-n+2){text-align:left}
+.glog a{color:inherit}
+.autob{font-size:12px;font-weight:700;color:#fff;background:var(--saison);border-radius:4px;padding:1px 6px;margin-left:4px}
+.gsg .in[readonly]{background:transparent;border-style:dashed}
+.har{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.gres{font:800 13px "Saira Semi Condensed",sans-serif;padding:1px 6px;border-radius:4px;white-space:nowrap;margin-left:auto}
+.gres.w{background:#1E8E5A;color:#fff}.gres.l{background:var(--red);color:#fff}
+.game.h .gres{box-shadow:0 0 0 1.5px rgba(255,255,255,.85)}
+.gsg .span-all{grid-column:1/-1}.gsg .span-all .in{text-align:left;padding:6px 8px}
+.glog .rep{font-size:12px;font-weight:600;color:var(--saison);margin-left:6px;white-space:nowrap}
+.trec{margin:0 0 10px;font-size:14px;color:var(--mut)}.trec b{color:var(--ink)}
+.gr{font-weight:700;white-space:nowrap}.gr.w{color:#1E8E5A}.gr.l{color:var(--red)}
+.srcl{font-size:13px;color:var(--saison);align-self:flex-start;padding:4px 0}
+.grate{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:center;padding:8px 10px;border-radius:8px;background:color-mix(in srgb,var(--red) 8%,var(--card));border:1px solid color-mix(in srgb,var(--red) 30%,var(--line))}
+.grate .rnum{grid-row:span 2;font:800 28px "Saira Semi Condensed",sans-serif;line-height:1}
+.grate .rnum small{font-size:14px;color:var(--mut);font-weight:600}
+.grate .rbar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.grate .rbar i{display:block;height:100%;background:var(--red)}
+.grate .rlab{font-size:13px;color:var(--mut)}
+.grate p{grid-column:1/-1;margin:4px 0 0;font-size:15px;line-height:1.4;white-space:pre-wrap;font-style:italic}
+.grate.only-c p{margin:0}
+.day.rest{background:repeating-linear-gradient(135deg,var(--card) 0 10px,color-mix(in srgb,var(--line) 55%,var(--card)) 10px 20px)}
+.dtag{align-self:flex-start;font:700 13px "Saira Semi Condensed",sans-serif;padding:2px 8px;border-radius:4px;background:var(--ink);color:var(--card)}
+.dtag.dt-rest{background:#5A6585;color:#fff}.dtag.dt-travel{background:#2B44B8;color:#fff}.dtag.dt-test{background:#6B4FBB;color:#fff}.dtag.dt-game{background:var(--red);color:#fff}.dtag.dt-recovery{background:#0E8A7A;color:#fff}
+.day.recov{background:linear-gradient(180deg,color-mix(in srgb,#0E8A7A 10%,var(--card)),var(--card) 40%)}
+.ph{flex:none;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.side h4{font:700 17px "Saira Semi Condensed",sans-serif;margin:4px 0 6px}
+.ed{display:flex;flex-direction:column;gap:6px;max-height:460px;overflow:auto;padding-right:2px}
+.ed-row{display:grid;gap:6px;align-items:center;padding:6px;border-radius:8px;background:var(--field);border-left:5px solid var(--c,var(--line))}
+.ph-row{grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr) 44px}
+.gm-row{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) minmax(0,.9fr) minmax(0,1.4fr) 44px;border-left-color:var(--saison)}
+.gm-row .gn{grid-column:1/-1}
+.ed-row .in,.ed-row select{padding:6px 6px;font-size:15px;background:var(--card);min-height:40px}
+.ed-row.bad{outline:2px solid var(--red)}
+.btn.x{padding:0;justify-content:center;width:44px;font-size:20px}
+details.sub{margin-top:14px;border-top:1px solid var(--line)}details.sub summary{padding:12px 0;font-size:17px;cursor:pointer;font-family:"Saira Semi Condensed",sans-serif;font-weight:700;min-height:44px}
+@media(max-width:560px){.ph-row,.gm-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.lower{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;margin-top:20px}
+@media(max-width:900px){.lower{grid-template-columns:minmax(0,1fr)}}
+.side{display:flex;flex-direction:column;gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.box h3{font-size:22px;font-weight:700;margin-bottom:10px}
+.box textarea{min-height:170px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+details.box{padding:0}
+details.box summary{padding:16px;cursor:pointer;font:700 20px "Saira Semi Condensed",sans-serif;min-height:44px}
+details.box>div{padding:0 16px 16px}
+.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.team{display:flex;align-items:center;gap:10px;font-size:15px}
+.team .badge{width:40px;height:40px;grid-row:auto;flex:none}
+.status{font-size:14px;color:var(--mut);min-height:22px;margin-top:10px}
+.foot{font-size:13px;color:var(--mut);border-top:1px solid var(--line)}
+.foot b{color:var(--ink)}
+.notes-print{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(prefers-reduced-motion:reduce){.seg{transition:none}}
+@media(max-width:600px){.mast::after{display:none}.tag{margin-left:0;text-align:left}.segs{height:48px;gap:2px}.mons{gap:2px;font-size:11px}.seg .dots i{width:4px;height:4px}}
+
+/* Druck: aktuelle Woche auf einer A4-Seite quer */
+@page{size:A4 landscape;margin:10mm}
+@media print{
+ :root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#0B1433;--mut:#4A5578;--line:#C9D0E2;--field:#fff}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{font-size:11px}
+ .band{padding:6mm 0}
+ .mast{padding:4mm 6mm}.mast::after,.rib,.legend,.auth,.nav,.foot,#hint{display:none!important}
+ .logo{width:80px}.who h1{font-size:26px}.tag b{font-size:14px}
+ .wk h2{font-size:22px}.stats{margin-top:3mm}.stat{padding:2mm 3mm}.stat b{font-size:16px}
+ .days{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:2mm;margin-top:3mm}
+ .day{padding:2mm;gap:1.5mm;break-inside:avoid;box-shadow:none!important;min-height:82mm}
+ .mono{font-size:9px}
+ .ha{font-size:9px;padding:0 3px}.badge{width:28px;height:28px}.game{grid-template-columns:28px minmax(0,1fr);gap:2px 5px}.ph{font-size:9px;padding:1px 5px}
+ .dh .dd{font-size:18px}.game{padding:1.5mm}.opp{font-size:11px}
+ .day input,.day textarea,.day select,.day .row,.day .ft,.day .lab,.gsf{display:none}
+ .cl li label{min-height:0;padding:1px 0;font-size:10.5px}.cl li label::before{content:'○';width:12px}.cl li.ok label::before{content:'✓'}.clh{font-size:9px;margin:0}
+ .day.rest{background:#F1F3F8!important}
+ .pv{display:block;font-size:10.5px;white-space:pre-wrap;border-top:1px solid var(--line);padding-top:1mm;min-height:6mm}
+ .pv b{display:block;font-size:9px;color:var(--mut);text-transform:none}
+ .notes-print::before{content:'Wochennotizen: ';font-weight:600}
+ .lower{display:block!important}.lower .side,.lower h3,.lower .acts,.lower .status,.lower .priv,#wnote{display:none!important}.lower .box{border:0;padding:0}
+ .notes-print{display:block;margin-top:3mm;border:1px solid var(--line);border-radius:2mm;padding:2mm 3mm;white-space:pre-wrap;min-height:18mm}
+}
+
+/* ---------- Ansicht-Umschalter ---------- */
+.viewsw{display:inline-flex;gap:4px;padding:4px;border-radius:10px;background:var(--card);border:1px solid var(--line);margin-bottom:18px}
+.vbtn{font:700 16px "Saira Semi Condensed",sans-serif;min-height:40px;min-width:96px;border:0;border-radius:7px;background:transparent;color:var(--mut);cursor:pointer}
+.vbtn[aria-selected="true"]{background:var(--navy);color:#fff}
+@media(prefers-color-scheme:dark){.vbtn[aria-selected="true"]{background:var(--red)}}
+.vbtn:focus-visible{outline:3px solid var(--saison);outline-offset:1px}
+
+/* ---------- Monitoring ---------- */
+.mon{border-radius:10px;padding:12px 16px;margin-bottom:16px;border:1px solid var(--line);background:var(--card)}
+.mon ul{margin:6px 0 8px;padding-left:20px}.mon li{margin:2px 0}
+.mon.bad{border-left:6px solid var(--red)}
+.mon.warn{border-left:6px solid #D98E04}
+.upd{margin:10px 0 0}.upd .bad{color:var(--red)}
+
+/* ---------- Heute ---------- */
+#todayView{max-width:720px}
+.tnav{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:10px;align-items:center;margin-bottom:14px}
+.tarrow{justify-content:center;padding:0;font-size:20px;min-height:48px}
+.tarrow:disabled{opacity:.35;cursor:default}
+.tdate{text-align:center}.tdate h2{font-size:clamp(26px,6vw,36px);font-weight:700}
+.tdate .kw{display:block;font-size:14px;color:var(--mut);font-weight:600;margin-bottom:2px}
+.tbadge{display:inline-block;vertical-align:middle;font:700 13px Figtree,sans-serif;background:var(--red);color:#fff;border-radius:99px;padding:2px 10px;margin-left:6px}
+.day.big{padding:16px;gap:14px;border-top-width:8px}
+.day.big .dh .dd,.day.big .dh .dn,.day.big .dh .dm{display:none}
+.day.big .dh{min-height:0}.day.big .ph{margin-left:0}
+.day.big .game{grid-template-columns:52px minmax(0,1fr);padding:12px}.day.big .badge{width:52px;height:52px}
+.day.big .opp{font-size:17px}
+.day.big .cl li label{font-size:17px;min-height:48px;padding:10px 8px;align-items:center}
+.day.big .cl input{width:26px;height:26px}
+.day.big .clh{font-size:14px}
+.day.big .row .lab:first-child{display:none}.day.big .row{grid-template-columns:minmax(0,1fr)}
+.day.big .chk{font-size:17px;min-height:52px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--field)}
+.day.big .chk input{width:24px;height:24px}
+.day.big .ft{font-size:15px}
+.quick{display:flex;flex-direction:column;gap:6px}
+.qlab{font-size:14px;font-weight:700}.qlab span{font-weight:500;color:var(--mut)}
+.qrow{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.qrow:has(.wide){grid-template-columns:repeat(6,minmax(0,1fr))}
+.qb{min-height:46px;border-radius:8px;border:1.5px solid var(--line);background:var(--field);color:var(--ink);font:700 16px "Saira Semi Condensed",sans-serif;cursor:pointer;padding:0}
+.qb.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media(prefers-color-scheme:dark){.qb.on{background:var(--red);border-color:var(--red)}}
+.qb:focus-visible{outline:3px solid var(--saison);outline-offset:1px}
+@media(max-width:420px){.qrow{grid-template-columns:repeat(5,minmax(0,1fr))}.qrow:has(.wide){grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tweek{margin-top:16px}
+.twl{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.twd{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:500 13px Figtree,sans-serif;min-height:56px}
+.twd b{font:700 18px "Saira Semi Condensed",sans-serif}
+.twd i{width:8px;height:8px;border-radius:50%;background:transparent}
+.twd.t-game i{background:var(--red)}.twd.t-recovery i{background:#0E8A7A}.twd.t-rest i{background:#5A6585}
+.twd.done{background:color-mix(in srgb,#1E8E5A 14%,var(--card))}
+.twd.on{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy)}
+.twd.out{opacity:.35;cursor:default}
+.twsum{margin:8px 0 0}
+.tnh{font-size:20px;font-weight:700;margin:22px 0 8px}
+.tnext{display:flex;flex-direction:column;gap:6px}
+.tn{display:grid;grid-template-columns:86px minmax(0,1fr) 16px;gap:10px;align-items:center;text-align:left;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:15px Figtree,sans-serif;min-height:52px}
+.tn:hover{border-color:var(--saison)}
+.tnd{white-space:nowrap}.tnw{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tnw .dtag{font-size:12px;padding:1px 6px;vertical-align:1px}
+body.mode-today .lower{margin-top:28px}
+/* Heute auf dem Handy: kompakter Kopf, damit der Tag sofort sichtbar ist */
+@media(max-width:600px){
+ body.mode-today .mast{padding-top:14px;padding-bottom:14px}
+ body.mode-today .top{gap:10px 14px;flex-wrap:nowrap}
+ body.mode-today .logo{width:64px}
+ body.mode-today .who h1{font-size:26px}
+ body.mode-today .who p{font-size:13px;margin-top:2px}
+ body.mode-today .tag,body.mode-today .legend{display:none}
+ body.mode-today .rib{margin-top:12px}
+ body.mode-today .segs{height:28px}
+ body.mode-today .seg .dots{display:none}
+ body.mode-today main.band{padding-top:16px}
+ body.mode-today .viewsw{margin-bottom:12px}
+}
+
+/* Team-Kennung Ch/M, zweites Spiel am selben Tag, Goalie-Bilanz */
+.cat{display:inline-block;margin-left:5px;padding:0 4px;border-radius:3px;font:800 11px "Saira Semi Condensed",sans-serif;background:#fff;color:var(--navy);vertical-align:1px}
+.game .cat{background:rgba(255,255,255,.92)}
+.glog .cat,.game2 .cat{background:var(--navy);color:#fff;margin-left:0}
+.game2{margin-top:4px;padding:5px 8px;border:1px dashed var(--line);border-radius:6px;font-size:12px;color:var(--mut)}
+.gsum{margin-top:10px}
+.gsum td:nth-child(2),.gsum th:nth-child(2){text-align:right}
+.gsum tr.tot td{font-weight:700;border-top:2px solid var(--line)}
+.gsum small{color:var(--mut)}
+@media print{.game2{font-size:8px;padding:1mm}}
+.gsg{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}
+.gsg .lab{overflow:hidden;text-overflow:ellipsis}
+.gsg .span-half{grid-column:1/-1}
+.gsg .span-half select{width:100%}
+@media (min-width:760px){.big .gsg .span-half{grid-column:span 2}}
+
+/* Wöchentliche Eistrainings */
+.icew{display:grid;gap:4px;margin:6px 0}
+.icei{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:5px 8px;border-radius:6px;background:#e6f1fb;border-left:4px solid #2a7fd4;font-size:13px}
+.icei .icet{font:800 11px "Saira Semi Condensed",sans-serif;letter-spacing:.04em;background:#2a7fd4;color:#fff;padding:0 5px;border-radius:3px}
+.icei .icex{flex:1 1 auto;min-width:0}
+.icei .chk{min-height:28px;font-size:12px;font-weight:500;color:var(--mut)}
+.icei .chk input{width:16px;height:16px}
+.icei.off{background:var(--field);border-left-color:var(--line);color:var(--mut)}
+.icei.off .icet{background:var(--mut)}
+.icei.off .icex{text-decoration:line-through}
+.icei.off .icex b{text-decoration:none;display:inline-block;color:var(--red)}
+.day.big .icei{font-size:16px;padding:10px 12px}
+.ice-row{grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr) 44px;border-left-color:#2a7fd4}
+.ice-row .idt{display:flex;align-items:center;gap:6px;min-width:0;font-size:13px;color:var(--mut)}
+.ice-row .idt .in{flex:1 1 auto;min-width:0}
+.ice-row .i0{grid-column:1/3}.ice-row .i1{grid-column:3/5}
+.ice-row .il{grid-column:1/-1}
+@media print{.icei{font-size:8px;padding:1mm}.icei .chk{display:none}}
